@@ -47,3 +47,34 @@ describe("duplicate detection", () => {
     expect(match?.method).toBe("embedding-cosine");
   });
 });
+
+test("mismatched embedding dimensions fall back to token overlap", () => {
+  const draft = {
+    title: "Severe flooding at local market entrance",
+    summary: "Flood water blocks the market gate, vendors cannot open stalls.",
+    category: "flooding" as const,
+    urgency: "high" as const,
+    affectedPeople: "vendors",
+    locationClues: "market gate",
+    evidenceQuality: "strong" as const,
+    confidence: 0.95,
+    missingInfo: [],
+    officerNote: "",
+    citizenReply: "",
+  };
+  const seed = {
+    ...SEED_CASES[0],
+    embedding: localEmbedding("seed"),
+    embeddingSource: "local-hash-fallback" as const,
+  };
+  const geminiVector = new Array(3072).fill(0.01);
+  const found = findDuplicate(
+    draft,
+    seed.lat,
+    seed.lng,
+    [seed],
+    geminiVector,
+    cosineSimilarity,
+  );
+  expect(found?.method).toBe("token-overlap");
+});

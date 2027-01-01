@@ -192,7 +192,15 @@ export function findDuplicate(
     if (distanceMeters({ lat, lng }, c) > 500) continue;
     let score: number;
     let method: string;
-    if (embedding?.length && c.embedding?.length && cosine) {
+    // Vectors from different embedding models are not comparable (seed cases
+    // carry local-hash vectors, live reports carry Gemini vectors); fall back
+    // to token overlap when dimensions differ.
+    if (
+      embedding?.length &&
+      c.embedding?.length &&
+      embedding.length === c.embedding.length &&
+      cosine
+    ) {
       score = cosine(embedding, c.embedding);
       method = "embedding-cosine";
       if (score < 0.72) continue;

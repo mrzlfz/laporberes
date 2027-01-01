@@ -8,3 +8,8 @@ out/
 .DS_Store
 *.tsbuildinfo
 .data/
+
+# Generated multimodal test assets stay local (binary)
+eval/*.jpg
+eval/*.mp3
+eval/*.webp
