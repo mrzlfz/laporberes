@@ -1,3 +1,4 @@
+import { getGeminiKey } from "./gemini-key";
 // Embedding for duplicate detection.
 //
 // With GEMINI_API_KEY set, this calls the Gemini embedding model server-side.
@@ -57,7 +58,7 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 }
 
 export async function embedText(text: string): Promise<EmbeddingResult> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = getGeminiKey();
   const model = process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001";
   if (!apiKey) {
     return {

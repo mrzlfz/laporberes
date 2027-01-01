@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getGeminiKey } from "@/lib/gemini-key";
 import type { ExtractedCase } from "@/lib/cases";
 
 // Gemini is called here, server-side only. The API key never reaches the
@@ -132,7 +133,7 @@ export async function POST(req: Request) {
   const photo = form.get("photo");
   const audio = form.get("audio");
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = getGeminiKey();
   if (!apiKey) {
     return NextResponse.json({
       mode: "demo-no-key",
