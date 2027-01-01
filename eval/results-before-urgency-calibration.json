@@ -1,0 +1,30 @@
+{
+  "evaluatedAt": "2027-01-01T13:05:47.752979+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "embeddingModel": "gemini-embedding-001",
+  "reports": 30,
+  "categoryAccuracy": 0.9666666666666667,
+  "agencyRoutingAccuracy": 0.9666666666666667,
+  "urgencyExactMatch": 0.6333333333333333,
+  "latencyMs": {
+    "median": 2196,
+    "p95": 8283,
+    "max": 15183
+  },
+  "duplicates": {
+    "threshold": 0.72,
+    "truePositives": 15,
+    "falsePositives": 4,
+    "falseNegatives": 0,
+    "precision": 0.7894736842105263,
+    "recall": 1.0
+  },
+  "failures": [
+    {
+      "id": "R22",
+      "expected": "public_safety",
+      "got": "road_damage",
+      "text": "Trotoar dipakai parkir motor sehingga pejalan kaki harus turun ke jalan raya."
+    }
+  ]
+}

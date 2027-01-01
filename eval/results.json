@@ -1,0 +1,30 @@
+{
+  "evaluatedAt": "2027-01-01T13:12:06.975917+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "embeddingModel": "gemini-embedding-001",
+  "reports": 30,
+  "categoryAccuracy": 0.9666666666666667,
+  "agencyRoutingAccuracy": 0.9666666666666667,
+  "urgencyExactMatch": 0.9666666666666667,
+  "latencyMs": {
+    "median": 2035,
+    "p95": 7530,
+    "max": 15824
+  },
+  "duplicates": {
+    "threshold": 0.72,
+    "truePositives": 15,
+    "falsePositives": 1,
+    "falseNegatives": 0,
+    "precision": 0.9375,
+    "recall": 1.0
+  },
+  "failures": [
+    {
+      "id": "R17",
+      "expected": "road_damage",
+      "got": "other",
+      "text": "Marka jalan di persimpangan sudah pudar, pengendara sering bingung jalur saat malam."
+    }
+  ]
+}
